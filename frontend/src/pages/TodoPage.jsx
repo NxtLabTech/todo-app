@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
+import EmptyState from '../components/EmptyState';
 import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
 
 export default function TodoPage() {
@@ -158,11 +159,7 @@ export default function TodoPage() {
         )}
 
         {!loading && !error && todos.length === 0 && (
-          <div className="empty-state">
-            <div className="empty-icon">📋</div>
-            <p className="empty-text">No todos yet!</p>
-            <p className="empty-hint">Use the form above to add your first task.</p>
-          </div>
+          <EmptyState />
         )}
 
         {!loading && !error && (
