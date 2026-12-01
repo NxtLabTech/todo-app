@@ -3,6 +3,7 @@ import { useState } from 'react';
 export default function TodoForm({ onSubmit }) {
   const [title,       setTitle]       = useState('');
   const [description, setDescription] = useState('');
+  const [dueDate,     setDueDate]     = useState('');
   const [loading,     setLoading]     = useState(false);
   const [error,       setError]       = useState('');
 
@@ -15,9 +16,10 @@ export default function TodoForm({ onSubmit }) {
     setError('');
     setLoading(true);
     try {
-      await onSubmit(title.trim(), description.trim());
+      await onSubmit(title.trim(), description.trim(), dueDate || null);
       setTitle('');
       setDescription('');
+      setDueDate('');
     } catch {
       setError('Failed to add todo. Please try again.');
     } finally {
@@ -53,6 +55,19 @@ export default function TodoForm({ onSubmit }) {
           disabled={loading}
           maxLength={1000}
         />
+        <div className="form-date-row">
+          <label className="form-date-label" htmlFor="todo-due-date">
+            Due Date (optional)
+          </label>
+          <input
+            id="todo-due-date"
+            className="form-input form-date-input"
+            type="date"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
+            disabled={loading}
+          />
+        </div>
         <button className="form-submit" type="submit" disabled={loading}>
           {loading ? 'Adding…' : '+ Add Todo'}
         </button>

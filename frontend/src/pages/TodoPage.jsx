@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
 import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
+import { sortTodosByDueDate } from '../utils/dueDate';
 
 export default function TodoPage() {
   const [todos,          setTodos]          = useState([]);
@@ -12,6 +13,7 @@ export default function TodoPage() {
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [summaryError,   setSummaryError]   = useState(null);
   const [showSummary,    setShowSummary]    = useState(false);
+  const [sortOrder,      setSortOrder]      = useState('default');
   const navigate = useNavigate();
 
   const username = localStorage.getItem('username') || 'there';
@@ -42,8 +44,8 @@ export default function TodoPage() {
     navigate('/login', { replace: true });
   };
 
-  const handleCreate = async (title, description) => {
-    const { data } = await createTodo(title, description);
+  const handleCreate = async (title, description, dueDate) => {
+    const { data } = await createTodo(title, description, dueDate);
     setTodos(prev => [data, ...prev]);
   };
 
@@ -79,6 +81,7 @@ export default function TodoPage() {
   };
 
   const completedCount = todos.filter(t => t.is_completed).length;
+  const displayedTodos = sortTodosByDueDate(todos, sortOrder);
 
   return (
     <div>
@@ -99,12 +102,27 @@ export default function TodoPage() {
         <TodoForm onSubmit={handleCreate} />
 
         {todos.length > 0 && !loading && (
-          <div className="stats">
-            <span>{todos.length} total</span>
-            <span className="stats-dot">·</span>
-            <span className="stats-done">{completedCount} completed</span>
-            <span className="stats-dot">·</span>
-            <span className="stats-todo">{todos.length - completedCount} pending</span>
+          <div className="list-toolbar">
+            <div className="stats">
+              <span>{todos.length} total</span>
+              <span className="stats-dot">·</span>
+              <span className="stats-done">{completedCount} completed</span>
+              <span className="stats-dot">·</span>
+              <span className="stats-todo">{todos.length - completedCount} pending</span>
+            </div>
+            <label className="sort-control">
+              <span className="sort-label">Sort:</span>
+              <select
+                className="sort-select"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+                aria-label="Sort todos"
+              >
+                <option value="default">Newest First</option>
+                <option value="due_asc">Due Date (Earliest)</option>
+                <option value="due_desc">Due Date (Latest)</option>
+              </select>
+            </label>
           </div>
         )}
 
@@ -167,7 +185,7 @@ export default function TodoPage() {
 
         {!loading && !error && (
           <ul className="todo-list">
-            {todos.map(todo => (
+            {displayedTodos.map(todo => (
               <li key={todo.id}>
                 <TodoCard
                   todo={todo}
