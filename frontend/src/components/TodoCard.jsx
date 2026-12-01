@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { stripHtmlTags } from '../utils/sanitize';
 
 const formatDate = (dateStr) => {
   if (!dateStr) return '';
@@ -18,6 +19,8 @@ const formatDate = (dateStr) => {
 export default function TodoCard({ todo, onToggle, onDelete }) {
   const [toggling, setToggling] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const safeTitle = stripHtmlTags(todo.title) || todo.title;
+  const safeDescription = stripHtmlTags(todo.description);
 
   const handleToggle = async () => {
     setToggling(true);
@@ -52,7 +55,7 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
             aria-label={`Mark "${todo.title}" as ${todo.is_completed ? 'incomplete' : 'complete'}`}
           />
           <span className={`todo-title ${todo.is_completed ? 'done' : ''}`}>
-            {todo.title}
+            {safeTitle}
           </span>
         </div>
 
@@ -68,8 +71,8 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
       </div>
 
       {/* Description */}
-      {todo.description && (
-        <p className="todo-desc">{todo.description}</p>
+      {safeDescription && (
+        <p className="todo-desc">{safeDescription}</p>
       )}
 
       {/* Footer: date + status badge */}
