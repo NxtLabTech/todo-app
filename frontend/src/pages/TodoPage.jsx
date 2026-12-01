@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
+import TodoFilterBar from '../components/TodoFilterBar';
 import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
+import { filterTodos, getTodoFilterCounts } from '../utils/todoFilters';
 
 export default function TodoPage() {
   const [todos,          setTodos]          = useState([]);
@@ -12,6 +14,8 @@ export default function TodoPage() {
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [summaryError,   setSummaryError]   = useState(null);
   const [showSummary,    setShowSummary]    = useState(false);
+  const [searchTerm,     setSearchTerm]     = useState('');
+  const [filter,         setFilter]         = useState('all');
   const navigate = useNavigate();
 
   const username = localStorage.getItem('username') || 'there';
@@ -79,6 +83,8 @@ export default function TodoPage() {
   };
 
   const completedCount = todos.filter(t => t.is_completed).length;
+  const filterCounts = getTodoFilterCounts(todos);
+  const filteredTodos = filterTodos(todos, searchTerm, filter);
 
   return (
     <div>
@@ -157,6 +163,16 @@ export default function TodoPage() {
           </div>
         )}
 
+        {!loading && !error && todos.length > 0 && (
+          <TodoFilterBar
+            searchTerm={searchTerm}
+            onSearchChange={setSearchTerm}
+            filter={filter}
+            onFilterChange={setFilter}
+            counts={filterCounts}
+          />
+        )}
+
         {!loading && !error && todos.length === 0 && (
           <div className="empty-state">
             <div className="empty-icon">📋</div>
@@ -165,9 +181,17 @@ export default function TodoPage() {
           </div>
         )}
 
-        {!loading && !error && (
+        {!loading && !error && todos.length > 0 && filteredTodos.length === 0 && (
+          <div className="empty-state">
+            <div className="empty-icon">🔍</div>
+            <p className="empty-text">No results found</p>
+            <p className="empty-hint">Try adjusting your search or filter.</p>
+          </div>
+        )}
+
+        {!loading && !error && filteredTodos.length > 0 && (
           <ul className="todo-list">
-            {todos.map(todo => (
+            {filteredTodos.map(todo => (
               <li key={todo.id}>
                 <TodoCard
                   todo={todo}
