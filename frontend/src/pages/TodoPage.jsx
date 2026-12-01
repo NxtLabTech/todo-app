@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
-import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
+import { getAllTodos, createTodo, updateTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
+import { sortTodosByPriority } from '../utils/priority';
 
 export default function TodoPage() {
   const [todos,          setTodos]          = useState([]);
+  const [sortOrder,      setSortOrder]      = useState('priority_desc');
   const [loading,        setLoading]        = useState(true);
   const [error,          setError]          = useState(null);
   const [summary,        setSummary]        = useState(null);
@@ -42,9 +44,14 @@ export default function TodoPage() {
     navigate('/login', { replace: true });
   };
 
-  const handleCreate = async (title, description) => {
-    const { data } = await createTodo(title, description);
+  const handleCreate = async (title, description, priority) => {
+    const { data } = await createTodo(title, description, priority);
     setTodos(prev => [data, ...prev]);
+  };
+
+  const handleUpdate = async (id, updates) => {
+    const { data } = await updateTodo(id, updates);
+    setTodos(prev => prev.map(t => t.id === id ? data : t));
   };
 
   const handleToggle = async (id) => {
@@ -79,6 +86,7 @@ export default function TodoPage() {
   };
 
   const completedCount = todos.filter(t => t.is_completed).length;
+  const visibleTodos = sortTodosByPriority(todos, sortOrder);
 
   return (
     <div>
@@ -165,18 +173,37 @@ export default function TodoPage() {
           </div>
         )}
 
-        {!loading && !error && (
-          <ul className="todo-list">
-            {todos.map(todo => (
-              <li key={todo.id}>
-                <TodoCard
-                  todo={todo}
-                  onToggle={handleToggle}
-                  onDelete={handleDelete}
-                />
-              </li>
-            ))}
-          </ul>
+        {!loading && !error && todos.length > 0 && (
+          <>
+            <div className="todo-sort-bar">
+              <label className="todo-sort-label" htmlFor="todo-sort-select">
+                Sort by:
+              </label>
+              <select
+                id="todo-sort-select"
+                className="todo-sort-select"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+              >
+                <option value="priority_desc">Priority (High → Low)</option>
+                <option value="priority_asc">Priority (Low → High)</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+
+            <ul className="todo-list">
+              {visibleTodos.map(todo => (
+                <li key={todo.id}>
+                  <TodoCard
+                    todo={todo}
+                    onToggle={handleToggle}
+                    onDelete={handleDelete}
+                    onUpdate={handleUpdate}
+                  />
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </main>
     </div>
