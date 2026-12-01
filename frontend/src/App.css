@@ -575,3 +575,105 @@
   .todo-form     { padding: 18px; }
   .auth-card     { padding: 28px 20px; }
 }
+
+/* ─── Todo statistics dashboard (#10) ────────────────────── */
+.stats-dashboard {
+  margin-bottom: 24px;
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-card--total {
+  border-top: 3px solid var(--green);
+}
+
+.stat-card--completed {
+  border-top: 3px solid #16a34a;
+}
+
+.stat-card--pending {
+  border-top: 3px solid #d97706;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.stat-card--completed .stat-value {
+  color: var(--green);
+}
+
+.stat-card--pending .stat-value {
+  color: #b45309;
+}
+
+.stats-progress-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.stats-progress-title {
+  color: var(--text);
+}
+
+.stats-progress-pct {
+  color: var(--green-dark);
+}
+
+.stats-progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stats-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green) 0%, #22c55e 100%);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+@media (max-width: 600px) {
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
+import TodoStats from '../components/TodoStats';
 import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
 
 export default function TodoPage() {
@@ -78,8 +79,6 @@ export default function TodoPage() {
     setSummaryError(null);
   };
 
-  const completedCount = todos.filter(t => t.is_completed).length;
-
   return (
     <div>
       <header className="header">
@@ -96,17 +95,9 @@ export default function TodoPage() {
       </header>
 
       <main className="main">
-        <TodoForm onSubmit={handleCreate} />
+        {!loading && !error && <TodoStats todos={todos} />}
 
-        {todos.length > 0 && !loading && (
-          <div className="stats">
-            <span>{todos.length} total</span>
-            <span className="stats-dot">·</span>
-            <span className="stats-done">{completedCount} completed</span>
-            <span className="stats-dot">·</span>
-            <span className="stats-todo">{todos.length - completedCount} pending</span>
-          </div>
-        )}
+        <TodoForm onSubmit={handleCreate} />
 
         <div className="summarize-wrap">
           <button
