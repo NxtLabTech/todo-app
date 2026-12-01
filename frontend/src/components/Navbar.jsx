@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { authAPI } from '../services/api';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -23,6 +24,7 @@ export default function Navbar() {
       <span className="navbar-brand">✅ TodoApp</span>
       <div className="navbar-right">
         {user && <span className="navbar-user">Hello, {user.name}</span>}
+        <ThemeToggle />
         <button className="btn btn-outline" onClick={handleLogout}>
           Logout
         </button>

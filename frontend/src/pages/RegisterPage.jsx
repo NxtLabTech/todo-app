@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../api';
+import ThemeToggle from '../components/ThemeToggle';
 
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -85,6 +86,7 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-page">
+      <ThemeToggle className="auth-theme-toggle" />
       <div className="auth-card auth-card--wide">
         <div className="auth-logo-badge">✓</div>
         <h1 className="auth-title">Create account</h1>

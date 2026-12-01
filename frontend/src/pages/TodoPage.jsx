@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
+import ThemeToggle from '../components/ThemeToggle';
 import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
 
 export default function TodoPage() {
@@ -89,9 +90,12 @@ export default function TodoPage() {
             <h1 className="header-title">My Todo List</h1>
             <p className="header-sub">Welcome back, {username}!</p>
           </div>
-          <button className="logout-btn" onClick={handleLogout}>
-            Logout
-          </button>
+          <div className="header-actions">
+            <ThemeToggle />
+            <button className="logout-btn" onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
         </div>
       </header>
 

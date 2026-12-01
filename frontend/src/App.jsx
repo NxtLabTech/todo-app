@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage    from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import TodoPage     from './pages/TodoPage';
+import { applyTheme, getInitialTheme } from './utils/theme';
 import './App.css';
 
 function ProtectedRoute({ children }) {
@@ -11,6 +13,10 @@ function ProtectedRoute({ children }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    applyTheme(getInitialTheme());
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>
