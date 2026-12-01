@@ -47,6 +47,7 @@ class TodoService:
                         "title": data.title,
                         "description": data.description,
                         "is_completed": False,
+                        "due_date": data.due_date.isoformat() if data.due_date else None,
                         "user_id": user_id,
                         "created_at": now,
                         "updated_at": now,
@@ -60,6 +61,8 @@ class TodoService:
 
     async def update_todo(self, todo_id: str, data: TodoUpdate) -> dict[str, Any]:
         update_fields: dict[str, Any] = data.model_dump(exclude_none=True)
+        if "due_date" in update_fields and isinstance(update_fields["due_date"], datetime):
+            update_fields["due_date"] = update_fields["due_date"].isoformat()
         update_fields["updated_at"] = datetime.now(timezone.utc).isoformat()
 
         def _query() -> Any:

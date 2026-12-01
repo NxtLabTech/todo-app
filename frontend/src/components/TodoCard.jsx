@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDueDate, getDueDateStatus } from '../utils/dueDate';
 
 const formatDate = (dateStr) => {
   if (!dateStr) return '';
@@ -38,8 +39,17 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
     }
   };
 
+  const dueLabel = formatDueDate(todo.due_date);
+  const dueStatus = getDueDateStatus(todo.due_date, todo.is_completed);
+  const cardDueClass =
+    dueStatus === 'overdue'
+      ? 'todo-card--overdue'
+      : dueStatus === 'today'
+        ? 'todo-card--today'
+        : '';
+
   return (
-    <div className={`todo-card ${todo.is_completed ? 'completed' : ''}`}>
+    <div className={`todo-card ${todo.is_completed ? 'completed' : ''} ${cardDueClass}`}>
       {/* Top row: checkbox + title + delete */}
       <div className="todo-card-top">
         <div className="todo-left">
@@ -70,6 +80,14 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
       {/* Description */}
       {todo.description && (
         <p className="todo-desc">{todo.description}</p>
+      )}
+
+      {/* Due date */}
+      {dueLabel && (
+        <p className={`todo-due-date todo-due-date--${dueStatus}`}>
+          {dueLabel}
+          {dueStatus === 'overdue' ? ' (Overdue)' : dueStatus === 'today' ? ' (Today)' : ''}
+        </p>
       )}
 
       {/* Footer: date + status badge */}
