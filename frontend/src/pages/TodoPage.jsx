@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
-import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
+import LogoutConfirmModal from '../components/LogoutConfirmModal';
+import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos, logoutUser } from '../api';
 
 export default function TodoPage() {
   const [todos,          setTodos]          = useState([]);
@@ -12,6 +13,8 @@ export default function TodoPage() {
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [summaryError,   setSummaryError]   = useState(null);
   const [showSummary,    setShowSummary]    = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [loggingOut,     setLoggingOut]     = useState(false);
   const navigate = useNavigate();
 
   const username = localStorage.getItem('username') || 'there';
@@ -40,6 +43,19 @@ export default function TodoPage() {
     localStorage.removeItem('username');
     localStorage.removeItem('email');
     navigate('/login', { replace: true });
+  };
+
+  const confirmLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await logoutUser();
+    } catch {
+      // ignore server error — always clear locally
+    } finally {
+      setLoggingOut(false);
+      setShowLogoutConfirm(false);
+      handleLogout();
+    }
   };
 
   const handleCreate = async (title, description) => {
@@ -89,11 +105,18 @@ export default function TodoPage() {
             <h1 className="header-title">My Todo List</h1>
             <p className="header-sub">Welcome back, {username}!</p>
           </div>
-          <button className="logout-btn" onClick={handleLogout}>
+          <button className="logout-btn" onClick={() => setShowLogoutConfirm(true)}>
             Logout
           </button>
         </div>
       </header>
+
+      <LogoutConfirmModal
+        isOpen={showLogoutConfirm}
+        onConfirm={confirmLogout}
+        onCancel={() => setShowLogoutConfirm(false)}
+        loading={loggingOut}
+      />
 
       <main className="main">
         <TodoForm onSubmit={handleCreate} />
