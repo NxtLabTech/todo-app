@@ -1,4 +1,5 @@
 import axios from 'axios';
+export { warmupBackend } from './utils/warmup';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
