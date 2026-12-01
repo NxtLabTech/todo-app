@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../api';
+import { getRegisterErrorMessage, WEAK_PASSWORD_MSG } from '../utils/authErrors';
 
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -42,7 +43,7 @@ export default function RegisterPage() {
     else if (!isValidEmail(email))  e.email = 'Enter a valid email (e.g. name@domain.com).';
 
     if (!password)                  e.password = 'Password is required.';
-    else if (!allRulesPassed)       e.password = 'Password does not meet all requirements.';
+    else if (!allRulesPassed)       e.password = WEAK_PASSWORD_MSG;
 
     if (!confirm)                   e.confirm = 'Please confirm your password.';
     else if (confirm !== password)  e.confirm = 'Passwords do not match.';
@@ -62,20 +63,7 @@ export default function RegisterPage() {
       await registerUser(username.trim(), email.trim(), password);
       navigate('/login', { replace: true });
     } catch (err) {
-      console.error('Register error status:', err.response?.status);
-      console.error('Register error data:',   err.response?.data);
-      console.error('Register error message:', err.message);
-
-      const data = err.response?.data;
-      const message =
-        data?.message ||
-        data?.errors?.email ||
-        data?.errors?.username ||
-        (err.message === 'Network Error'
-          ? 'Cannot reach the server. Check your internet connection or try again later.'
-          : `Registration failed (${err.response?.status ?? 'unknown error'}). Please try again.`);
-
-      setApiError(message);
+      setApiError(getRegisterErrorMessage(err));
     } finally {
       setLoading(false);
     }

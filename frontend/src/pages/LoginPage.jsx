@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginUser } from '../api';
+import { getLoginErrorMessage } from '../utils/authErrors';
 
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -35,17 +36,7 @@ export default function LoginPage() {
       localStorage.setItem('email',    data.user.email);
       navigate('/', { replace: true });
     } catch (err) {
-      console.error('Login error status:', err.response?.status);
-      console.error('Login error data:',   err.response?.data);
-      console.error('Login error message:', err.message);
-
-      setApiError(
-        err.message === 'Network Error'
-          ? 'Cannot reach the server. Check your internet connection or try again later.'
-          : err.response?.status === 401
-          ? 'Invalid email or password. Please try again.'
-          : `Login failed (${err.response?.status ?? 'unknown error'}). Please try again.`
-      );
+      setApiError(getLoginErrorMessage(err));
     } finally {
       setLoading(false);
     }
