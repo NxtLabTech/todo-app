@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { stripHtmlTags } from '../utils/sanitize';
 
 export default function TodoForm({ onSubmit }) {
   const [title,       setTitle]       = useState('');
@@ -8,14 +9,16 @@ export default function TodoForm({ onSubmit }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!title.trim()) {
+    const cleanTitle = stripHtmlTags(title);
+    const cleanDescription = stripHtmlTags(description);
+    if (!cleanTitle) {
       setError('Title is required.');
       return;
     }
     setError('');
     setLoading(true);
     try {
-      await onSubmit(title.trim(), description.trim());
+      await onSubmit(cleanTitle, cleanDescription);
       setTitle('');
       setDescription('');
     } catch {
