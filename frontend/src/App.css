@@ -213,12 +213,15 @@
 /* ─── Empty state ────────────────────────────────────────── */
 .empty-state {
   text-align: center;
-  padding: 64px 24px;
+  padding: 56px 24px;
+  background: var(--white);
+  border: 1.5px dashed var(--green-border);
+  border-radius: var(--radius);
   color: var(--text-muted);
 }
 .empty-icon { font-size: 52px; margin-bottom: 14px; }
-.empty-text { font-size: 16px; line-height: 1.5; }
-.empty-hint { font-size: 13px; color: #9ca3af; margin-top: 6px; }
+.empty-text { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.5; }
+.empty-hint { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
 
 /* ─── Todo list ──────────────────────────────────────────── */
 .todo-list {
