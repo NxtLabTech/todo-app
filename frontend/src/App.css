@@ -462,6 +462,50 @@
 .field-input:disabled     { background: #f9fafb; cursor: not-allowed; }
 .field-input::placeholder { color: #9ca3af; }
 
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input--password {
+  padding-right: 42px;
+}
+
+.field-input--password::-ms-reveal,
+.field-input--password::-ms-clear {
+  display: none;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color .15s, background .15s;
+}
+.password-toggle-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: #f3f4f6;
+}
+.password-toggle-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+.password-toggle-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
 .field-error {
   font-size: 12.5px;
   color: var(--danger);
