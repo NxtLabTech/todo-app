@@ -2,16 +2,16 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TodoForm from '../components/TodoForm';
 import TodoCard from '../components/TodoCard';
-import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
+import { getAllTodos, createTodo, setTodoCompletion, deleteTodo, summarizeTodos } from '../api';
 
 export default function TodoPage() {
-  const [todos,          setTodos]          = useState([]);
-  const [loading,        setLoading]        = useState(true);
-  const [error,          setError]          = useState(null);
-  const [summary,        setSummary]        = useState(null);
-  const [summaryLoading, setSummaryLoading] = useState(false);
-  const [summaryError,   setSummaryError]   = useState(null);
-  const [showSummary,    setShowSummary]    = useState(false);
+  const [todos,setTodos]          = useState([]);
+  const [loading,setLoading]        = useState(true);
+  const [error,setError]          = useState(null);
+  const [summary,setSummary]        = useState(null);
+  const [summaryLoading,setSummaryLoading] = useState(false);
+  const [summaryError,setSummaryError]   = useState(null);
+  const [showSummary,setShowSummary]    = useState(false);
   const navigate = useNavigate();
 
   const username = localStorage.getItem('username') || 'there';
@@ -47,8 +47,8 @@ export default function TodoPage() {
     setTodos(prev => [data, ...prev]);
   };
 
-  const handleToggle = async (id) => {
-    const { data } = await toggleComplete(id);
+  const handleToggle = async (id, isCompleted) => {
+    const { data } = await setTodoCompletion(id, isCompleted);
     setTodos(prev => prev.map(t => t.id === id ? data : t));
   };
 
@@ -120,7 +120,7 @@ export default function TodoPage() {
                 AI is analyzing your todos…
               </>
             ) : (
-              '✨ Summarize My Todos'
+              'Summarize My Todos'
             )}
           </button>
         </div>
@@ -152,7 +152,7 @@ export default function TodoPage() {
 
         {error && !loading && (
           <div className="error-banner">
-            <span>⚠ {error}</span>
+            <span>{error}</span>
             <button className="retry-btn" onClick={fetchTodos}>Retry</button>
           </div>
         )}

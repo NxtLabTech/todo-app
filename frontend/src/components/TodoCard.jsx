@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toggleTodoCompletion } from '../utils/todoCompletion';
 
 const formatDate = (dateStr) => {
   if (!dateStr) return '';
@@ -22,7 +23,7 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
   const handleToggle = async () => {
     setToggling(true);
     try {
-      await onToggle(todo.id);
+      await toggleTodoCompletion(todo, onToggle);
     } finally {
       setToggling(false);
     }
