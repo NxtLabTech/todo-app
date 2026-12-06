@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 from app.models.todo_model import TodoCreate, TodoUpdate
 from app.services.supabase_service import supabase_service
+from app.utils.sanitizer import sanitize_text
 
 logger = logging.getLogger(__name__)
 
@@ -44,8 +45,8 @@ class TodoService:
                 supabase_service.client.table("todos")
                 .insert(
                     {
-                        "title": data.title,
-                        "description": data.description,
+                        "title": sanitize_text(data.title),
+                        "description": sanitize_text(data.description),
                         "is_completed": False,
                         "user_id": user_id,
                         "created_at": now,
@@ -60,6 +61,9 @@ class TodoService:
 
     async def update_todo(self, todo_id: str, data: TodoUpdate) -> dict[str, Any]:
         update_fields: dict[str, Any] = data.model_dump(exclude_none=True)
+        for key in ("title", "description"):
+            if update_fields.get(key) is not None:
+                update_fields[key] = sanitize_text(update_fields[key])
         update_fields["updated_at"] = datetime.now(timezone.utc).isoformat()
 
         def _query() -> Any:

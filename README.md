@@ -90,3 +90,12 @@ App available at: `http://localhost:5173`
 **profiles** — `id, full_name, avatar_url, created_at`
 
 Row Level Security is enabled on both tables.
+
+## Running the sanitization tests
+
+From the backend folder, with the virtual environment active:
+
+    pip install -r requirements-dev.txt
+    python -m pytest tests -v
+
+Todo titles and descriptions are stripped of HTML on create, update and when read back, to prevent stored XSS.
