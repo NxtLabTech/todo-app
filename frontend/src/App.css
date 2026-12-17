@@ -131,6 +131,37 @@
   box-shadow: 0 0 0 3px rgba(22,163,74,.12);
 }
 .form-input::placeholder { color: #9ca3af; }
+/* Password visibility toggle */
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-wrap .field-input {
+  padding-right: 75px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.password-toggle:hover {
+  color: var(--green);
+}
+
+.password-toggle:disabled {
+  cursor: not-allowed;
+}
 .form-input:disabled     { background: #f9fafb; cursor: not-allowed; }
 
 .form-submit {
