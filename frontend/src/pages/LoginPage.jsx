@@ -7,6 +7,7 @@ const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 export default function LoginPage() {
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [errors,   setErrors]   = useState({});
   const [apiError, setApiError] = useState('');
   const [loading,  setLoading]  = useState(false);
@@ -80,11 +81,12 @@ export default function LoginPage() {
             {errors.email && <p className="field-error">✗ {errors.email}</p>}
           </div>
 
-          <div className="field-group">
-            <label className="field-label" htmlFor="login-password">Password</label>
+         <div className="field-group">
+         <label className="field-label" htmlFor="login-password">Password</label>
+         <div className="password-input-wrap">
             <input
               id="login-password"
-              type="password"
+             type={showPassword ? 'text' : 'password'}
               className={`field-input ${errors.password ? 'field-input--err' : ''}`}
               placeholder="Minimum 8 characters"
               value={password}
@@ -92,6 +94,17 @@ export default function LoginPage() {
               disabled={loading}
               autoComplete="current-password"
             />
+            <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(prev => !prev)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            disabled={loading}
+>
+           {showPassword ? 'Hide' : 'Show'}
+           </button>
+           </div>
             {errors.password && <p className="field-error">✗ {errors.password}</p>}
           </div>
 

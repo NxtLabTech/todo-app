@@ -24,6 +24,8 @@ export default function RegisterPage() {
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [confirm,  setConfirm]  = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [errors,   setErrors]   = useState({});
   const [apiError, setApiError] = useState('');
   const [loading,  setLoading]  = useState(false);
@@ -114,8 +116,8 @@ export default function RegisterPage() {
           <div className="field-group">
             <label className="field-label" htmlFor="reg-email">Email address</label>
             <input
-              id="reg-email"
-              type="email"
+             id="reg-email"
+             type="email"
               className={`field-input ${errors.email ? 'field-input--err' : ''}`}
               placeholder="you@example.com"
               value={email}
@@ -129,11 +131,12 @@ export default function RegisterPage() {
           {/* Password */}
           <div className="field-group">
             <label className="field-label" htmlFor="reg-password">Password</label>
+            <div className="password-input-wrap">
             <input
               id="reg-password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               className={`field-input ${errors.password ? 'field-input--err' : ''}`}
-              placeholder="Create a strong password"
+             placeholder="Create a strong password"
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);
@@ -143,6 +146,17 @@ export default function RegisterPage() {
               disabled={loading}
               autoComplete="new-password"
             />
+            <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(prev => !prev)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            disabled={loading}
+>
+           {showPassword ? 'Hide' : 'Show'}
+           </button>
+            </div>
             {errors.password && <p className="field-error">✗ {errors.password}</p>}
 
             {/* Strength bar — shown as soon as user starts typing */}
@@ -177,21 +191,36 @@ export default function RegisterPage() {
           </div>
 
           {/* Confirm password */}
-          <div className="field-group">
-            <label className="field-label" htmlFor="reg-confirm">Confirm password</label>
-            <input
-              id="reg-confirm"
-              type="password"
-              className={`field-input ${errors.confirm ? 'field-input--err' : ''}`}
-              placeholder="Re-enter your password"
-              value={confirm}
-              onChange={(e) => { setConfirm(e.target.value); clear('confirm'); }}
-              disabled={loading}
-              autoComplete="new-password"
-            />
-            {errors.confirm && <p className="field-error">✗ {errors.confirm}</p>}
-          </div>
+          {/* Confirm password */}
+<div className="field-group">
+  <label className="field-label" htmlFor="reg-confirm">Confirm password</label>
 
+  <div className="password-input-wrap">
+    <input
+      id="reg-confirm"
+      type={showConfirm ? 'text' : 'password'}
+      className={`field-input ${errors.confirm ? 'field-input--err' : ''}`}
+      placeholder="Re-enter your password"
+      value={confirm}
+      onChange={(e) => { setConfirm(e.target.value); clear('confirm'); }}
+      disabled={loading}
+      autoComplete="new-password"
+    />
+
+    <button
+      type="button"
+      className="password-toggle"
+      onClick={() => setShowConfirm(prev => !prev)}
+      aria-label={showConfirm ? 'Hide password' : 'Show password'}
+      aria-pressed={showConfirm}
+      disabled={loading}
+    >
+      {showConfirm ? 'Hide' : 'Show'}
+    </button>
+  </div>
+
+  {errors.confirm && <p className="field-error">✗ {errors.confirm}</p>}
+</div>
           <button className="auth-btn" type="submit" disabled={loading}>
             {loading ? 'Creating account…' : 'Create account'}
           </button>
