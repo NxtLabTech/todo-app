@@ -1,3 +1,4 @@
+import TodoStats from '../components/TodoStats';
 import { useEffect } from 'react';
 import toast from 'react-hot-toast';
 import Navbar from '../components/Navbar';
@@ -51,6 +52,11 @@ export default function DashboardPage() {
               {pending.length} pending · {completed.length} done
             </span>
           </div>
+          <TodoStats
+            total={todos.length}
+            completed={completed.length}
+            pending={pending.length}
+          />
 
           <TodoForm onCreate={handleCreate} />
 
