@@ -19,15 +19,35 @@ function getStrength(password) {
   return             { label: 'Strong',  cls: 'strength--strong', width: '100%' };
 }
 
+function EyeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+function EyeOffIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+      <line x1="1" y1="1" x2="23" y2="23" />
+    </svg>
+  );
+}
+
 export default function RegisterPage() {
-  const [username, setUsername] = useState('');
-  const [email,    setEmail]    = useState('');
-  const [password, setPassword] = useState('');
-  const [confirm,  setConfirm]  = useState('');
-  const [errors,   setErrors]   = useState({});
-  const [apiError, setApiError] = useState('');
-  const [loading,  setLoading]  = useState(false);
-  const [touched,  setTouched]  = useState({ password: false });
+  const [username,     setUsername]     = useState('');
+  const [email,        setEmail]        = useState('');
+  const [password,     setPassword]     = useState('');
+  const [confirm,      setConfirm]      = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm,  setShowConfirm]  = useState(false);
+  const [errors,       setErrors]       = useState({});
+  const [apiError,     setApiError]     = useState('');
+  const [loading,      setLoading]      = useState(false);
+  const [touched,      setTouched]      = useState({ password: false });
   const navigate = useNavigate();
 
   const strength = getStrength(password);
@@ -129,20 +149,31 @@ export default function RegisterPage() {
           {/* Password */}
           <div className="field-group">
             <label className="field-label" htmlFor="reg-password">Password</label>
-            <input
-              id="reg-password"
-              type="password"
-              className={`field-input ${errors.password ? 'field-input--err' : ''}`}
-              placeholder="Create a strong password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setTouched(p => ({ ...p, password: true }));
-                clear('password');
-              }}
-              disabled={loading}
-              autoComplete="new-password"
-            />
+            <div className="password-input-wrap">
+              <input
+                id="reg-password"
+                type={showPassword ? 'text' : 'password'}
+                className={`field-input field-input--password ${errors.password ? 'field-input--err' : ''}`}
+                placeholder="Create a strong password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setTouched(p => ({ ...p, password: true }));
+                  clear('password');
+                }}
+                disabled={loading}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className="password-toggle-btn"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                disabled={loading}
+              >
+                {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+              </button>
+            </div>
             {errors.password && <p className="field-error">✗ {errors.password}</p>}
 
             {/* Strength bar — shown as soon as user starts typing */}
@@ -179,16 +210,27 @@ export default function RegisterPage() {
           {/* Confirm password */}
           <div className="field-group">
             <label className="field-label" htmlFor="reg-confirm">Confirm password</label>
-            <input
-              id="reg-confirm"
-              type="password"
-              className={`field-input ${errors.confirm ? 'field-input--err' : ''}`}
-              placeholder="Re-enter your password"
-              value={confirm}
-              onChange={(e) => { setConfirm(e.target.value); clear('confirm'); }}
-              disabled={loading}
-              autoComplete="new-password"
-            />
+            <div className="password-input-wrap">
+              <input
+                id="reg-confirm"
+                type={showConfirm ? 'text' : 'password'}
+                className={`field-input field-input--password ${errors.confirm ? 'field-input--err' : ''}`}
+                placeholder="Re-enter your password"
+                value={confirm}
+                onChange={(e) => { setConfirm(e.target.value); clear('confirm'); }}
+                disabled={loading}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className="password-toggle-btn"
+                onClick={() => setShowConfirm((prev) => !prev)}
+                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+                disabled={loading}
+              >
+                {showConfirm ? <EyeOffIcon /> : <EyeIcon />}
+              </button>
+            </div>
             {errors.confirm && <p className="field-error">✗ {errors.confirm}</p>}
           </div>
 
