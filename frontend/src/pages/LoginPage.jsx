@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { loginUser } from '../api';
 
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
@@ -11,6 +11,9 @@ export default function LoginPage() {
   const [apiError, setApiError] = useState('');
   const [loading,  setLoading]  = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  // api.js sends the user here with ?expired=1 when the saved session stops working
+  const sessionExpired = searchParams.get('expired') === '1';
 
   const validate = () => {
     const e = {};
@@ -60,6 +63,11 @@ export default function LoginPage() {
         <h1 className="auth-title">Welcome back</h1>
         <p className="auth-sub">Sign in to manage your todos</p>
 
+        {sessionExpired && !apiError && (
+          <div className="auth-api-error" role="alert">
+            Your session has expired. Please sign in again.
+          </div>
+        )}
         {apiError && <div className="auth-api-error">⚠ {apiError}</div>}
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>

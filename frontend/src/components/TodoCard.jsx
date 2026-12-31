@@ -18,11 +18,15 @@ const formatDate = (dateStr) => {
 export default function TodoCard({ todo, onToggle, onDelete }) {
   const [toggling, setToggling] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [error,    setError]    = useState('');
 
   const handleToggle = async () => {
     setToggling(true);
+    setError('');
     try {
       await onToggle(todo.id);
+    } catch {
+      setError('Could not update this todo. Please try again.');
     } finally {
       setToggling(false);
     }
@@ -31,9 +35,11 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
   const handleDelete = async () => {
     if (!window.confirm(`Delete "${todo.title}"?`)) return;
     setDeleting(true);
+    setError('');
     try {
       await onDelete(todo.id);
     } catch {
+      setError('Could not delete this todo. Please try again.');
       setDeleting(false);
     }
   };
@@ -71,6 +77,9 @@ export default function TodoCard({ todo, onToggle, onDelete }) {
       {todo.description && (
         <p className="todo-desc">{todo.description}</p>
       )}
+
+      {/* Shown when the last toggle or delete did not go through */}
+      {error && <p className="form-error" role="alert">⚠ {error}</p>}
 
       {/* Footer: date + status badge */}
       <div className="todo-footer">
