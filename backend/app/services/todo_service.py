@@ -46,6 +46,7 @@ class TodoService:
                     {
                         "title": data.title,
                         "description": data.description,
+                        "priority": data.priority,
                         "is_completed": False,
                         "user_id": user_id,
                         "created_at": now,

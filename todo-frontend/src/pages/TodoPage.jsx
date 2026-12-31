@@ -42,8 +42,8 @@ export default function TodoPage() {
     navigate('/login', { replace: true });
   };
 
-  const handleCreate = async (title, description) => {
-    const { data } = await createTodo(title, description);
+  const handleCreate = async (title, description, priority) => {
+    const { data } = await createTodo(title, description, priority);
     setTodos(prev => [data, ...prev]);
   };
 
