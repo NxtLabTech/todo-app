@@ -37,6 +37,7 @@ export default function RegisterPage() {
     const e = {};
     if (!username.trim())           e.username = 'Username is required.';
     else if (username.trim().length < 3) e.username = 'Username must be at least 3 characters.';
+    else if (username.trim().length > 80) e.username = 'Username cannot exceed 80 characters.';
 
     if (!email.trim())              e.email = 'Email is required.';
     else if (!isValidEmail(email))  e.email = 'Enter a valid email (e.g. name@domain.com).';
