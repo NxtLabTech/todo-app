@@ -5,13 +5,13 @@ import TodoCard from '../components/TodoCard';
 import { getAllTodos, createTodo, toggleComplete, deleteTodo, summarizeTodos } from '../api';
 
 export default function TodoPage() {
-  const [todos,          setTodos]          = useState([]);
-  const [loading,        setLoading]        = useState(true);
-  const [error,          setError]          = useState(null);
-  const [summary,        setSummary]        = useState(null);
+  const [todos, setTodos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [summary, setSummary] = useState(null);
   const [summaryLoading, setSummaryLoading] = useState(false);
-  const [summaryError,   setSummaryError]   = useState(null);
-  const [showSummary,    setShowSummary]    = useState(false);
+  const [summaryError, setSummaryError] = useState(null);
+  const [showSummary, setShowSummary] = useState(false);
   const navigate = useNavigate();
 
   const username = localStorage.getItem('username') || 'there';
@@ -87,7 +87,12 @@ export default function TodoPage() {
           <div className="header-logo">✓</div>
           <div className="header-text">
             <h1 className="header-title">My Todo List</h1>
-            <p className="header-sub">Welcome back, {username}!</p>
+            <p
+              className="header-sub"
+              title={username}
+            >
+              Welcome back, {username}!
+            </p>
           </div>
           <button className="logout-btn" onClick={handleLogout}>
             Logout
