@@ -20,6 +20,13 @@ TodoList/
 └── frontend/   → React + Vite frontend
 ```
 
+## Prerequisites
+
+Before setting up the project, ensure you have the following installed:
+
+- Node.js: 20.19.0 or (22.12.0 or higher).
+- Python: 3.11
+
 ## Backend Setup Locally
 
 ```bash
