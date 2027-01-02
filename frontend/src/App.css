@@ -130,7 +130,7 @@
   border-color: var(--green);
   box-shadow: 0 0 0 3px rgba(22,163,74,.12);
 }
-.form-input::placeholder { color: #9ca3af; }
+.form-input::placeholder { color: var(--text-muted); }
 .form-input:disabled     { background: #f9fafb; cursor: not-allowed; }
 
 .form-submit {
@@ -218,7 +218,7 @@
 }
 .empty-icon { font-size: 52px; margin-bottom: 14px; }
 .empty-text { font-size: 16px; line-height: 1.5; }
-.empty-hint { font-size: 13px; color: #9ca3af; margin-top: 6px; }
+.empty-hint { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
 
 /* ─── Todo list ──────────────────────────────────────────── */
 .todo-list {
@@ -345,7 +345,7 @@
   justify-content: space-between;
   padding-left: 32px;
 }
-.todo-date { font-size: 12px; color: #9ca3af; }
+.todo-date { font-size: 12px; color: var(--text-muted); }
 
 .todo-badge {
   font-size: 11px;
@@ -460,7 +460,7 @@
 .field-input--err         { border-color: var(--danger); }
 .field-input--err:focus   { box-shadow: 0 0 0 3px rgba(220,38,38,.10); }
 .field-input:disabled     { background: #f9fafb; cursor: not-allowed; }
-.field-input::placeholder { color: #9ca3af; }
+.field-input::placeholder { color: var(--text-muted); }
 
 .field-error {
   font-size: 12.5px;
