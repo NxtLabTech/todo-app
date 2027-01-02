@@ -1,5 +1,5 @@
-from pydantic import BaseModel, EmailStr, Field
-
+from pydantic import BaseModel, EmailStr, Field, StringConstraints
+from typing import Annotated
 
 class CurrentUser(BaseModel):
     id: str
@@ -8,7 +8,8 @@ class CurrentUser(BaseModel):
 
 class RegisterRequest(BaseModel):
     email: EmailStr
-    full_name: str = Field(..., min_length=1)
+    full_name: Annotated[str, StringConstraints(min_length=3, max_length=80, strip_whitespace=True)] = Field(...)
+    
     password: str = Field(..., min_length=6)
 
 
