@@ -32,7 +32,7 @@ pip install -r requirements.txt
 
 Copy `.env.example` to `.env` and fill in your Supabase credentials:
 
-```
+```env
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_KEY=your-service-role-key
